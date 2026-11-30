@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Math Quest — Learn + − × ÷</title>
+  <meta name="description" content="A quick math game: solve +, − and × problems before the 100 second timer runs out." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud" id="hud" hidden>
+      <div class="hud__group">
+        <span class="pill pill--level" id="hudLevel">Level 1</span>
+        <span class="pill pill--score" id="hudScore" aria-live="polite">0 pts</span>
+        <span class="pill pill--streak" id="hudStreak" hidden>🔥 <span id="hudStreakValue">0</span></span>
+      </div>
+      <div class="hud__group">
+        <span class="timer" id="hudTimer" aria-label="Seconds left">100</span>
+        <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on" title="Sound on">🔊</button>
+      </div>
+    </header>
+
+    <div class="timebar" id="timebar" hidden>
+      <div class="timebar__fill" id="timebarFill"></div>
+    </div>
+
+    <main>
+      <!-- HOME -->
+      <section class="screen" id="screenHome">
+        <div class="hero">
+          <h1 class="hero__title">Math Quest</h1>
+          <p class="hero__sub">Solve as many problems as you can before the clock runs out.</p>
+        </div>
+
+        <div class="levels">
+          <button class="level-card level-card--open" id="level1Btn" type="button">
+            <span class="level-card__badge">Level 1</span>
+            <span class="level-card__title">Add &amp; Subtract</span>
+            <span class="level-card__desc">Two or three numbers, like <b>12 − 5 + 31</b></span>
+            <span class="level-card__meta">100 seconds · <span id="bestScore1">No score yet</span></span>
+            <span class="level-card__cta">Play →</span>
+          </button>
+
+          <button class="level-card level-card--open" id="level2Btn" type="button">
+            <span class="level-card__badge">Level 2</span>
+            <span class="level-card__title">Multiply</span>
+            <span class="level-card__desc">Times tables, like <b>6 × 7</b> or <b>3 × 4 × 5</b></span>
+            <span class="level-card__meta">100 seconds · <span id="bestScore2">No score yet</span></span>
+            <span class="level-card__cta">Play →</span>
+          </button>
+
+          <div class="level-card level-card--locked">
+            <span class="level-card__badge">Level 3</span>
+            <span class="level-card__title">Divide</span>
+            <span class="level-card__desc">Coming soon</span>
+            <span class="level-card__lock" aria-hidden="true">🔒</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section class="screen" id="screenGame" hidden>
+        <div class="card" id="gameCard">
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+          <div class="problem">
+            <span class="expression" id="expression"></span>
+            <span class="equals" aria-hidden="true">=</span>
+            <input
+              class="answer"
+              id="answer"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              maxlength="4"
+              placeholder="?"
+              aria-label="Your answer"
+            />
+          </div>
+
+          <button class="btn btn--primary" id="checkBtn" type="button">Check</button>
+          <p class="hint">Type the answer, then press <kbd>Enter</kbd></p>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="screen" id="screenResult" hidden>
+        <div class="card card--result">
+          <p class="result__eyebrow" id="resultEyebrow">Time's up!</p>
+          <p class="result__level" id="resultLevel">Level 1 · Add &amp; Subtract</p>
+          <p class="result__score"><span id="resultScore">0</span><small>points</small></p>
+
+          <div class="stats">
+            <div class="stat"><span class="stat__value" id="statCorrect">0</span><span class="stat__label">Correct</span></div>
+            <div class="stat"><span class="stat__value" id="statWrong">0</span><span class="stat__label">Missed</span></div>
+            <div class="stat"><span class="stat__value" id="statAccuracy">0%</span><span class="stat__label">Accuracy</span></div>
+            <div class="stat"><span class="stat__value" id="statBest">0</span><span class="stat__label">Best</span></div>
+          </div>
+
+          <div class="result__actions">
+            <button class="btn btn--primary" id="againBtn" type="button">Play again</button>
+            <button class="btn" id="homeBtn" type="button">Home</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
