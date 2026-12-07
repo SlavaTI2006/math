@@ -321,6 +321,7 @@ main { flex: 1; }
 .expression .op { color: var(--ink-faint); }
 .expression .op--minus { color: var(--bad); }
 .expression .op--times { color: var(--brand-dark); }
+.expression .op--divide { color: var(--warn); }
 
 .equals {
   font-size: clamp(1.9rem, 8vw, 3rem);
