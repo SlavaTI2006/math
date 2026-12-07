@@ -1,6 +1,6 @@
 /* ============================================================
-   Math Quest — Levels 1 & 2
-   1: Add & Subtract   2: Multiply
+   Math Quest — Levels 1, 2 & 3
+   1: Add & Subtract   2: Multiply   3: Divide
    Pure HTML/CSS/JS. No build step, no dependencies.
    ============================================================ */
 
@@ -23,6 +23,14 @@ const LEVELS = {
     duration: 100,
     maxAnswerLength: 5,
     makeProblem: makeMultiplyProblem,
+  },
+  3: {
+    id: 3,
+    label: 'Level 3 · Divide',
+    shortLabel: 'Level 3',
+    duration: 100,
+    maxAnswerLength: 4,
+    makeProblem: makeDivideProblem,
   },
 };
 
@@ -54,8 +62,10 @@ const el = {
 
   level1Btn: $('level1Btn'),
   level2Btn: $('level2Btn'),
+  level3Btn: $('level3Btn'),
   bestScore1: $('bestScore1'),
   bestScore2: $('bestScore2'),
+  bestScore3: $('bestScore3'),
 
   gameCard: $('gameCard'),
   feedback: $('feedback'),
@@ -195,8 +205,41 @@ function makeMultiplyProblem() {
   return { parts, value: a * b * c };
 }
 
-const OP_GLYPH = { '+': '+', '-': '\u2212', '×': '×' };
-const OP_CLASS = { '+': 'op op--plus', '-': 'op op--minus', '×': 'op op--times' };
+/**
+ * Level 3 — division only, always giving whole numbers.
+ * Built backwards from a known quotient so nothing has a remainder:
+ *   two numbers:  42 ÷ 6
+ *   three numbers: 72 ÷ 4 ÷ 3
+ */
+function makeDivideProblem() {
+  const parts = [];
+
+  if (Math.random() < 0.6) {
+    // divisor 2..12, quotient 2..12 → dividend up to 144
+    const b = randInt(2, 12);
+    const quotient = randInt(2, 12);
+    const dividend = b * quotient;
+    parts.push({ n: dividend, op: null }, { n: b, op: '÷' });
+    return { parts, value: quotient };
+  }
+
+  // Three numbers: pick the divisors first, multiply them for the start.
+  // Kept small so the opening number stays friendly (max 4 × 5 × 8 = 160).
+  const b = randInt(2, 5);
+  const c = randInt(2, 5);
+  const quotient = randInt(2, 8);
+  const dividend = b * c * quotient;
+  parts.push({ n: dividend, op: null }, { n: b, op: '÷' }, { n: c, op: '÷' });
+  return { parts, value: quotient };
+}
+
+const OP_GLYPH = { '+': '+', '-': '\u2212', '×': '×', '÷': '÷' };
+const OP_CLASS = {
+  '+': 'op op--plus',
+  '-': 'op op--minus',
+  '×': 'op op--times',
+  '÷': 'op op--divide',
+};
 
 function renderProblem(problem) {
   const frag = document.createDocumentFragment();
@@ -448,8 +491,10 @@ function updateStreakUi() {
 function updateHomeBests() {
   const best1 = readBest(1);
   const best2 = readBest(2);
+  const best3 = readBest(3);
   el.bestScore1.textContent = best1 > 0 ? `Best: ${best1} pts` : 'No score yet';
   el.bestScore2.textContent = best2 > 0 ? `Best: ${best2} pts` : 'No score yet';
+  el.bestScore3.textContent = best3 > 0 ? `Best: ${best3} pts` : 'No score yet';
 }
 
 function updateMuteUi() {
@@ -468,6 +513,7 @@ function toggleMute() {
 /* ---------------- Events ---------------- */
 el.level1Btn.addEventListener('click', () => startGame(1));
 el.level2Btn.addEventListener('click', () => startGame(2));
+el.level3Btn.addEventListener('click', () => startGame(3));
 el.againBtn.addEventListener('click', () => startGame(state.level.id));
 el.homeBtn.addEventListener('click', goHome);
 el.checkBtn.addEventListener('click', submitAnswer);
