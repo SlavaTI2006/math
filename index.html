@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Math Quest — Learn + − × ÷</title>
-  <meta name="description" content="A quick math game: solve +, − and × problems before the 100 second timer runs out." />
+  <meta name="description" content="A quick math game: solve +, −, × and ÷ problems before the 100 second timer runs out." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -51,12 +51,13 @@
             <span class="level-card__cta">Play →</span>
           </button>
 
-          <div class="level-card level-card--locked">
+          <button class="level-card level-card--open" id="level3Btn" type="button">
             <span class="level-card__badge">Level 3</span>
             <span class="level-card__title">Divide</span>
-            <span class="level-card__desc">Coming soon</span>
-            <span class="level-card__lock" aria-hidden="true">🔒</span>
-          </div>
+            <span class="level-card__desc">Whole-number division, like <b>42 ÷ 6</b> or <b>72 ÷ 4 ÷ 3</b></span>
+            <span class="level-card__meta">100 seconds · <span id="bestScore3">No score yet</span></span>
+            <span class="level-card__cta">Play →</span>
+          </button>
         </div>
       </section>
 
